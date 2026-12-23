@@ -2,7 +2,7 @@
 
 **Multi-hypervisor management, deduplicating backup, and cross-hypervisor VM migration platform.**
 
-Sterna provides a lightweight Rust control plane (`sterna-server`), distributed data-plane transfer agents (`sterna-agent`), and out-of-process gRPC provider plugins to inventory, operate, back up, and migrate virtual machines across heterogeneous platforms — with minimal downtime and zero silent configuration loss.
+Sterna provides a lightweight Rust control plane (`sterna-server`), distributed data-plane transfer agents (`sterna-agent`), and out-of-process gRPC provider plugins to inventory, operate, back up, and migrate virtual machines across heterogeneous platforms, with minimal downtime and zero silent configuration loss.
 
 > `Rust 2024` · `#![forbid(unsafe_code)]` · `rustls` (zero OpenSSL) · `gRPC / Protobuf` · `React 19 UI`
 
@@ -19,7 +19,7 @@ Sterna provides a lightweight Rust control plane (`sterna-server`), distributed 
          └── mTLS AgentHub (:9442)    ──► sterna-agent ◄── Direct Data Plane ──► sterna-agent
 ```
 
-* **Control / data plane separation**: disk bytes never transit through `sterna-server` — transfers stream directly between agents or target storage.
+* **Control / data plane separation**: disk bytes never transit through `sterna-server`: transfers stream directly between agents or target storage.
 * **Pluggable hypervisor drivers**: each hypervisor runs as an isolated gRPC plugin (`proto/plugin.proto`).
 * **Deduplicating backup & CoW restore**: bounded FastCDC / BLAKE3 / zstd / AEAD pipeline with POSIX reflink/WORM, S3 Object Lock, SOBR tiering, GFS retention, and Instant VM Recovery.
 * **Explicit conversion reporting**: every cross-hypervisor translation produces a `ConversionReport` (`Info`, `Warning`, `Loss`, `Blocker`).
